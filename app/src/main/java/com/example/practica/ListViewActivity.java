@@ -7,11 +7,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class ListViewActivity extends AppCompatActivity {
     ListView listUsuarios;
@@ -28,12 +24,9 @@ public class ListViewActivity extends AppCompatActivity {
         listUsuarios.setAdapter(lol);
 
         volver = findViewById(R.id.btnVolver);
-        volver.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent put = new Intent(ListViewActivity.this, MainActivity.class);
-                startActivity(put);
-            }
+        volver.setOnClickListener(v -> {
+            Intent put = new Intent(ListViewActivity.this, MainActivity.class);
+            startActivity(put);
         });
     }
 }

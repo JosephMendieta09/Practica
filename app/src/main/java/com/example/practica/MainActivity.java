@@ -7,13 +7,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.widget.Toolbar;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
@@ -41,23 +37,20 @@ public class MainActivity extends AppCompatActivity {
         drawerlayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        navigationview.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
-            @Override
-            public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-                drawerlayout.closeDrawers();
-                int id = menuItem.getItemId();
-                if (id==R.id.nav_inicio){
-                    mainText.setText("Estoy en el Inicio ");
-                }else if (id == R.id.nav_listview){
-                    Intent pasar = new Intent(MainActivity.this, ListViewActivity.class);
-                    startActivity(pasar);
-                    Toast.makeText(MainActivity.this, "Estoy en ListView", Toast.LENGTH_LONG).show();
-                } else if (id == R.id.nav_recyclerview) {
-                    Intent pass = new Intent(MainActivity.this, RecyclerViewActivity.class);
-                    startActivity(pass);
-                }
-                return true;
+        navigationview.setNavigationItemSelectedListener(menuItem -> {
+            drawerlayout.closeDrawers();
+            int id = menuItem.getItemId();
+            if (id==R.id.nav_inicio){
+                mainText.setText("Estoy en el Inicio ");
+            }else if (id == R.id.nav_listview){
+                Intent pasar = new Intent(MainActivity.this, ListViewActivity.class);
+                startActivity(pasar);
+                Toast.makeText(MainActivity.this, "Estoy en ListView", Toast.LENGTH_LONG).show();
+            } else if (id == R.id.nav_recyclerview) {
+                Intent pass = new Intent(MainActivity.this, RecyclerViewActivity.class);
+                startActivity(pass);
             }
+            return true;
         });
     }
 }
