@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Practica</string>
+    <string name="btnList">List View</string>
+    <string name="btnRecycler">Recycler View</string>
+    <string name="tvTitulo">Lista de Usuarios</string>
+    <string name="tvWelcome">Bienvenido, ya formas parte de nuestro grupo</string>
+    <string name="btnVolver">Vuelve</string>
+    <string name="tvMar">Vuelve Pronto !!!</string>
+    <string name="contenido">Contenido_de_la_actividad</string>
+    <string name="title">Inicio</string>
+    <string name="open">open</string>
+    <string name="close">close</string>
+    <string name="configuration">List View</string>
+    <string name="recycler">Recycler View</string>
+    <string name="tvList">Lista de Inscritos</string>
+    <string name="tvAge">"Edad: "</string>
+    <string name="imgLogo">Logo</string>
+</resources>
